@@ -8,7 +8,7 @@ We compare two image classification approaches:
 
 ## Dataset
 
-We use the [Figaro-1K dataset](https://figaro1k.github.io/), which contains images of different hairstyles.
+We use the [Figaro-1K dataset](https://osf.io/jy3cd/overview), which contains images of different hairstyles.
 
 We use 600 images across four categories:
 - Straight
