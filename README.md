@@ -39,3 +39,56 @@ Hair-Classifier/
 ├── resnet18_training.ipynb     # Model training and evaluation
 └── README.md
 ```
+## Setup
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/ndianaakpan/Hair-Classifier.git
+   cd Hair-Classifier
+   ```
+
+2. Download Figaro-1K and extract the `Figaro1k` folder into the project directory.
+
+3. Install the required dependencies, including PyTorch and torchvision.
+
+4. Open `resnet18_training.ipynb` in Jupyter Notebook or VS Code.
+
+## Running the Project
+
+Run the notebook cells in order:
+
+1. Import libraries and configure the environment.
+2. Prepare the dataset and load the labels.
+3. Explore and preprocess the images.
+4. Train and evaluate the baseline CNN.
+5. Train and evaluate the pretrained ResNet18.
+6. Compare the models using test accuracy, precision, recall, and macro-F1.
+
+The provided `labels.csv` contains image paths, class labels, and train/validation/test assignments. To regenerate it, run `make_labels.py` after placing the dataset in the project directory.
+
+## Model Checkpoint
+
+The trained ResNet18 checkpoint (`resnet18_hair.pt`) is shared separately through Google Drive rather than stored in this repository.
+
+Download the checkpoint and place it in the `models/` directory to use the trained model without retraining.
+
+The `classes.json` file contains the mapping between numerical predictions and the four hair texture categories.
+
+## Results
+
+Both models are evaluated on the same held-out test set.
+
+| Metric | Baseline CNN | ResNet18 |
+|---|---:|---:|
+| Test Accuracy | 50.00% | 86.67% |
+| Macro Precision | 49.71% | 86.57% |
+| Macro Recall | 50.00% | 86.67% |
+| Macro-F1 | 49.24% | 86.46% |
+
+ResNet18 substantially outperformed the baseline CNN, demonstrating the benefit of transfer learning for this classification task.
+
+## Contributors
+
+- Ndiana Akpan
+- Faris Kassisieh
